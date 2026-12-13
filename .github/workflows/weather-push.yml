@@ -2,7 +2,7 @@ name: 每日天气推送
 on:
   schedule:
     # 北京时间每天 6:30 = UTC 22:30（前一天）
-    - cron: '30 22 * * *'
+    - cron: '12 22 * * *'
   workflow_dispatch:
 
 jobs:
