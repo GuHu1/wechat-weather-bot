@@ -16,21 +16,21 @@ jobs:
     continue-on-error: false
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       
       - name: 设置北京时间
         run: |
           sudo timedatectl set-timezone Asia/Shanghai
           echo "当前时间: $(date '+%Y-%m-%d %H:%M:%S')"
       
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '18'
       
       - run: npm install
       
       - name: 执行推送（使用北京时间）
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 8
           max_attempts: 3
